@@ -1,1 +1,12 @@
 <p>reservation-date-component works!</p>
+
+<h2>Reservation Details</h2>
+<form #dateData="ngForm" (ngSubmit)="saveDate(dateData)">
+    <label for="">Number of Guests:
+        <input type="number" name="guestCount" min="1" required ngModel>
+    </label>
+    <label>Select Date:
+        <input type="date" name="date" [min]="today" required ngModel>
+    </label>
+    <button type="submit">Next</button>
+</form>
