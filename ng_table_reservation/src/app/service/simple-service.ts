@@ -1,16 +1,17 @@
 import { Injectable, signal, WritableSignal } from "@angular/core";
 import { RestaurantListResponseDTO } from "../dto/restaurant-list-response-dto";
+import { RestaurantDTO } from "../dto/restaurant-dto";
 
 @Injectable({
     providedIn: 'root',
 })
 export class SimpleService {
     private restaurantListResponse: RestaurantListResponseDTO | null;
-    private restaurantId: WritableSignal <number>;
+    private restaurantDTO: WritableSignal <RestaurantDTO | null>;
 
     constructor(){
         this.restaurantListResponse = null;
-        this.restaurantId = signal(0);
+        this.restaurantDTO = signal(null);
     }
 
     setRestaurantListResponse(restaurantListResponse: RestaurantListResponseDTO){
@@ -21,11 +22,11 @@ export class SimpleService {
         return this.restaurantListResponse;
     }
 
-    setRestaurantId(restaurantId: number){
-        this.restaurantId.set(restaurantId);
+    setRestaurantDTO(restaurantDTO: RestaurantDTO){
+        this.restaurantDTO.set(restaurantDTO);
     }
 
-    getRestaurantId(){
-        return this.restaurantId;
+    getRestaurantDTO(){
+        return this.restaurantDTO;
     }
 }

@@ -2,10 +2,12 @@
 
 <h2>Choose a Restaurant:</h2>
 
-    <select #restaurantSelect>
-        <option *ngFor="let restaurant of restaurantList()" value="{{restaurant.id}}"> {{restaurant.name}}</option>
+    <select [ngModel]="selectedRestaurantDTO" (ngModelChange)="selectedRestaurantDTO.set($event)">
+        <option *ngFor="let restaurant of restaurantList()" [ngValue]="restaurant">
+            {{restaurant.name}}
+        </option>
     </select>
-    <button (click)="selectedRestaurant(restaurantSelect.value)">Next</button>
+    <button (click)="selectedRestaurant(selectedRestaurantDTO())">Next</button>
     
 
 

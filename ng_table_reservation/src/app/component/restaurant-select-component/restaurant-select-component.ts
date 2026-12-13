@@ -15,18 +15,18 @@ import { SimpleService } from '../../service/simple-service';
 })
 export class RestaurantSelectComponent {
 
-
-
   private http: HttpClient;
   private router: Router;
   private simpleService: SimpleService;
   restaurantList: WritableSignal <RestaurantDTO[]>;
+  selectedRestaurantDTO: RestaurantDTO | null;
 
   public constructor(http: HttpClient, router: Router, simpleService: SimpleService){
     this.http = http;
     this.router = router;
     this.simpleService = simpleService;
     this.restaurantList = signal([]);
+    this.selectedRestaurantDTO = null;
 
     this.loadAllRestaurants();
   }
@@ -41,10 +41,10 @@ export class RestaurantSelectComponent {
     )
 }
 
-selectedRestaurant(restaurantId: string) {
-  let id = Number(restaurantId);
-  this.simpleService.setRestaurantId(id);
-  this.router.navigate(['/details']);
-
-}
+selectedRestaurant(restaurantDTO: RestaurantDTO | null) {
+  if(restaurantDTO !== null){
+    this.simpleService.setRestaurantDTO(restaurantDTO);
+    this.router.navigate(['/details']);
+  }
+  }
 }
