@@ -2,7 +2,7 @@
 
 <h2>Choose a Restaurant:</h2>
 
-    <select [ngModel]="selectedRestaurantDTO" (ngModelChange)="selectedRestaurantDTO.set($event)">
+    <select [ngModel]="selectedRestaurantDTO()" (ngModelChange)="selectedRestaurantDTO.set($event)">
         <option *ngFor="let restaurant of restaurantList()" [ngValue]="restaurant">
             {{restaurant.name}}
         </option>

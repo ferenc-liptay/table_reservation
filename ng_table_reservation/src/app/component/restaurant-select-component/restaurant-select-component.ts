@@ -19,14 +19,14 @@ export class RestaurantSelectComponent {
   private router: Router;
   private simpleService: SimpleService;
   restaurantList: WritableSignal <RestaurantDTO[]>;
-  selectedRestaurantDTO: RestaurantDTO | null;
+  selectedRestaurantDTO: WritableSignal <RestaurantDTO | null>;
 
   public constructor(http: HttpClient, router: Router, simpleService: SimpleService){
     this.http = http;
     this.router = router;
     this.simpleService = simpleService;
     this.restaurantList = signal([]);
-    this.selectedRestaurantDTO = null;
+    this.selectedRestaurantDTO = signal(null);
 
     this.loadAllRestaurants();
   }

@@ -1,5 +1,18 @@
 <p>booking-details-component works!</p>
-<h2>Booking details</h2>
 
-<p>Restaurant ID: {{selectedRestaurant?.id}}</p>
-<p>Restaurant name: {{selectedRestaurant?.name}}</p>
+
+<form #guestData="ngForm" (ngSubmit)="saveData(guestData)">
+    <label>Guest Name:
+        <input type="text" name="guestName" required ngModel>
+    </label>
+    <label>Email:
+        <input type="email" name="email" required ngModel>
+    </label>
+    <label>Phone:
+        <input type="text" name="phone" required ngModel>
+    </label>
+    <label>Comment:
+        <input type="text" name="comment" ngModel>
+    </label>
+    <button type="submit">Next</button>
+</form>
