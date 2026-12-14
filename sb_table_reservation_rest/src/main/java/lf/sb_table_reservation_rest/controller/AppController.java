@@ -4,8 +4,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import lf.sb_table_reservation_rest.dto.AvailableTimesResponseDTO;
+import lf.sb_table_reservation_rest.dto.ReservationDateRequestDTO;
 import lf.sb_table_reservation_rest.dto.RestaurantListResponseDTO;
 import lf.sb_table_reservation_rest.service.AppService;
 
@@ -26,6 +30,16 @@ public class AppController {
 
 		RestaurantListResponseDTO dto = service.getRestaurantList();
 
+		return ResponseEntity.ok(dto);
+	}
+	
+	@PostMapping("restaurant/available-times")
+	public ResponseEntity<AvailableTimesResponseDTO> getAvailableTimes(
+			@RequestBody ReservationDateRequestDTO reservationDateRequestDTO
+			){
+		
+		AvailableTimesResponseDTO dto = service.getAvailableTimes(reservationDateRequestDTO);
+		
 		return ResponseEntity.ok(dto);
 	}
 

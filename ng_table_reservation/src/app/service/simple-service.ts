@@ -2,6 +2,8 @@ import { Injectable} from "@angular/core";
 import { RestaurantListResponseDTO } from "../dto/restaurant-list-response-dto";
 import { RestaurantDTO } from "../dto/restaurant-dto";
 import { ReservationDTO } from "../dto/reservation-dto";
+import { ReservationDateRequestDTO } from "../dto/reservation-date-request-dto";
+import { AvailableTimesResponseDTO } from "../dto/available-times-response-dto";
 
 @Injectable({
     providedIn: 'root',
@@ -10,11 +12,15 @@ export class SimpleService {
     private restaurantListResponse: RestaurantListResponseDTO | null;
     private restaurantDTO: RestaurantDTO | null;
     private reservationDTO: ReservationDTO | null;
+    private reservationDateRequestDTO: ReservationDateRequestDTO | null;
+    private availableTimesResponseDTO: AvailableTimesResponseDTO | null;
 
     constructor(){
         this.restaurantListResponse = null;
         this.restaurantDTO = null;
         this.reservationDTO = null;
+        this.reservationDateRequestDTO = null;
+        this.availableTimesResponseDTO = null;
     }
 
     setRestaurantListResponse(restaurantListResponse: RestaurantListResponseDTO){
@@ -39,5 +45,21 @@ export class SimpleService {
 
     getReservationDTO(){
         return this.reservationDTO;
+    }
+
+    setReservationDateRequestDTO(reservationDateRequestDTO: ReservationDateRequestDTO){
+        this.reservationDateRequestDTO = reservationDateRequestDTO;
+    }
+
+    getReservationDateRequestDTO(){
+        return this.reservationDateRequestDTO;
+    }
+
+    setAvailableTimesResponseDTO(availableTimesResponseDTO: AvailableTimesResponseDTO){
+        this.availableTimesResponseDTO = availableTimesResponseDTO;
+    }
+
+    getAvailableTimesResponseDTO(){
+        return this.availableTimesResponseDTO;
     }
 }

@@ -1,7 +1,7 @@
 <p>reservation-date-component works!</p>
 
 <h2>Reservation Details</h2>
-<form #dateData="ngForm" (ngSubmit)="saveDate(dateData)">
+<form #dateData="ngForm" (ngSubmit)="getAvailableTimes(dateData)">
     <label for="">Number of Guests:
         <input type="number" name="guestCount" min="1" required ngModel>
     </label>

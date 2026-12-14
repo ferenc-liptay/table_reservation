@@ -1,5 +1,10 @@
+import { HttpClient } from '@angular/common/http';
 import { Component } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
+import { Router } from '@angular/router';
+import { SimpleService } from '../../service/simple-service';
+import { AvailableTimesResponseDTO } from '../../dto/available-times-response-dto';
+import { ReservationDateRequestDTO } from '../../dto/reservation-date-request-dto';
 
 @Component({
   imports: [FormsModule],
@@ -8,9 +13,37 @@ import { FormsModule, NgForm } from '@angular/forms';
   templateUrl: './reservation-date-component.html',
 })
 export class ReservationDateComponent {
+
+  private http: HttpClient;
+  private router: Router;
+  private simpleService: SimpleService;
+
+  constructor(http: HttpClient, router: Router, simpleService: SimpleService){
+    this.http = http;
+    this.router = router;
+    this.simpleService = simpleService;
+  }
+  
   
 
-saveDate(_t7: NgForm) {
-throw new Error('Method not implemented.');
+getAvailableTimes(form: NgForm) {
+  let getRestaurant = this.simpleService.getRestaurantDTO();
+
+  if(getRestaurant !== null){
+    let dateRequest = this.http.post<AvailableTimesResponseDTO>("http://localhost:8080/restaurant/available-times", new ReservationDateRequestDTO(
+      getRestaurant.id,
+      form.value.guestCount,
+      form.value.date
+    ));
+    dateRequest.subscribe(
+      response => {
+        this.simpleService.setAvailableTimesResponseDTO(response);
+        this.router.navigate(['/avaliable-times']);
+      }
+    )
+
+  }else {
+    alert("ERROR");
+  }
 }
 }

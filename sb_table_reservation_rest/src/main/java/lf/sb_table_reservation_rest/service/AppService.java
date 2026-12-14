@@ -6,6 +6,8 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import lf.sb_table_reservation_rest.dto.AvailableTimesResponseDTO;
+import lf.sb_table_reservation_rest.dto.ReservationDateRequestDTO;
 import lf.sb_table_reservation_rest.dto.RestaurantDTO;
 import lf.sb_table_reservation_rest.dto.RestaurantListResponseDTO;
 import lf.sb_table_reservation_rest.model.Restaurant;
@@ -38,6 +40,12 @@ public class AppService {
 					);
 		}
 		return new RestaurantListResponseDTO(restaurantDTOList);
+	}
+
+	public AvailableTimesResponseDTO getAvailableTimes(ReservationDateRequestDTO reservationDateRequestDTO) {
+		
+		
+		return null;
 	}
 	
 	
