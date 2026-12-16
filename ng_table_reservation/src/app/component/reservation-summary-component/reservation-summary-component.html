@@ -1,1 +1,14 @@
 <p>reservation-summary-component works!</p>
+
+<table>
+    <tr>
+        <th>Starting Time</th>
+        <th>Ending Time</th>
+        <th>Reservation</th>
+    </tr>
+    <tr *ngFor="let availableTime of availableTimesResponseDTO?.availableTimesDTO">
+        <td>{{availableTime.startingTime}}</td>
+        <td>{{availableTime.endingTime}}</td>
+        <td><button (click)="selectTime(availableTime)">Reservation</button></td>
+    </tr>
+</table>

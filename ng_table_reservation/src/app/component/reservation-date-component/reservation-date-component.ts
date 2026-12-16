@@ -17,11 +17,13 @@ export class ReservationDateComponent {
   private http: HttpClient;
   private router: Router;
   private simpleService: SimpleService;
+  private today: string;
 
   constructor(http: HttpClient, router: Router, simpleService: SimpleService){
     this.http = http;
     this.router = router;
     this.simpleService = simpleService;
+    this.today = new Date().toISOString().split('T')[0];
   }
   
   
@@ -37,6 +39,7 @@ getAvailableTimes(form: NgForm) {
     ));
     dateRequest.subscribe(
       response => {
+        console.log(response);
         this.simpleService.setAvailableTimesResponseDTO(response);
         this.router.navigate(['/available-times']);
       }

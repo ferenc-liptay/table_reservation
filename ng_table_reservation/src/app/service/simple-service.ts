@@ -4,6 +4,7 @@ import { RestaurantDTO } from "../dto/restaurant-dto";
 import { ReservationDTO } from "../dto/reservation-dto";
 import { ReservationDateRequestDTO } from "../dto/reservation-date-request-dto";
 import { AvailableTimesResponseDTO } from "../dto/available-times-response-dto";
+import { AvailableTimesDTO } from "../dto/available-times-dto";
 
 @Injectable({
     providedIn: 'root',
@@ -14,6 +15,7 @@ export class SimpleService {
     private reservationDTO: ReservationDTO | null;
     private reservationDateRequestDTO: ReservationDateRequestDTO | null;
     private availableTimesResponseDTO: AvailableTimesResponseDTO | null;
+    private availableTimesDTO: AvailableTimesDTO | null;
 
     constructor(){
         this.restaurantListResponse = null;
@@ -21,6 +23,7 @@ export class SimpleService {
         this.reservationDTO = null;
         this.reservationDateRequestDTO = null;
         this.availableTimesResponseDTO = null;
+        this.availableTimesDTO = null;
     }
 
     setRestaurantListResponse(restaurantListResponse: RestaurantListResponseDTO){
@@ -61,5 +64,13 @@ export class SimpleService {
 
     getAvailableTimesResponseDTO(){
         return this.availableTimesResponseDTO;
+    }
+
+    setAvailableTimesDTO(availableTimesDTO: AvailableTimesDTO){
+        this.availableTimesDTO = availableTimesDTO;
+    }
+
+    getAvailableTimesDTO(){
+        return this.availableTimesDTO;
     }
 }

@@ -1,0 +1,48 @@
+<h2>Reservation Details</h2>
+<p>{{ successMessage()}}</p>
+<p>{{ errorMessage()}}</p>
+<table>
+    <tr>
+        <th>Field</th>
+        <th>Value</th>
+    </tr>
+    <tr>
+        <td>Restaurant Name</td>
+        <td>{{ restaurantDTO?.name }}</td>
+    </tr>
+    <tr>
+        <td>Guest Name</td>
+        <td>{{ reservationDTO?.guestName }}</td>
+    </tr>
+    <tr>
+        <td>Email</td>
+        <td>{{ reservationDTO?.email }}</td>
+    </tr>
+    <tr>
+        <td>Phone</td>
+        <td>{{ reservationDTO?.phone }}</td>
+    </tr>
+    <tr>
+        <td>Comment</td>
+        <td>{{ reservationDTO?.comment }}</td>
+    </tr>
+    <tr>
+        <td>Number of Guests</td>
+        <td>{{ reservationDateRequestDTO?.guestCount }}</td>
+    </tr>
+    <tr>
+        <td>Reservation Date</td>
+        <td>{{ reservationDateRequestDTO?.date }}</td>
+    </tr>
+    <tr>
+        <td>Starting Time</td>
+        <td>{{ availableTimesDTO?.startingTime }}</td>
+    </tr>
+    <tr>
+        <td>Ending Time</td>
+        <td>{{ availableTimesDTO?.endingTime }}</td>
+    </tr>
+</table>
+
+<button (click)="sendReservation()">Send</button>
+

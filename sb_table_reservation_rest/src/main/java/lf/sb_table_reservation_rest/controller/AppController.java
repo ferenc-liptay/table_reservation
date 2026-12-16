@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import lf.sb_table_reservation_rest.dto.AvailableTimesResponseDTO;
 import lf.sb_table_reservation_rest.dto.ReservationDateRequestDTO;
+import lf.sb_table_reservation_rest.dto.ReservationRequestDTO;
+import lf.sb_table_reservation_rest.dto.ReservationResponseDTO;
 import lf.sb_table_reservation_rest.dto.RestaurantListResponseDTO;
 import lf.sb_table_reservation_rest.service.AppService;
 
@@ -42,5 +44,16 @@ public class AppController {
 		
 		return ResponseEntity.ok(dto);
 	}
+	
+	@PostMapping("restaurant/reservation")
+	public ResponseEntity<ReservationResponseDTO> finishReservation(
+			@RequestBody ReservationRequestDTO reservationRequestDTO
+			){
+		
+		ReservationResponseDTO dto = service.saveReservation(reservationRequestDTO);
+		
+		return ResponseEntity.ok(dto);
+	}
+	
 
 }

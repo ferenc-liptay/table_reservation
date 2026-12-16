@@ -11,9 +11,13 @@ import org.springframework.stereotype.Service;
 import lf.sb_table_reservation_rest.dto.AvailableTimesDTO;
 import lf.sb_table_reservation_rest.dto.AvailableTimesResponseDTO;
 import lf.sb_table_reservation_rest.dto.ReservationDateRequestDTO;
+import lf.sb_table_reservation_rest.dto.ReservationRequestDTO;
+import lf.sb_table_reservation_rest.dto.ReservationResponseDTO;
+import lf.sb_table_reservation_rest.dto.ReservationResponseStatus;
 import lf.sb_table_reservation_rest.dto.RestaurantDTO;
 import lf.sb_table_reservation_rest.dto.RestaurantListResponseDTO;
 import lf.sb_table_reservation_rest.dto.SQLRestaurantReservationDTO;
+import lf.sb_table_reservation_rest.model.Reservation;
 import lf.sb_table_reservation_rest.model.Restaurant;
 import lf.sb_table_reservation_rest.repository.ReservationRepository;
 import lf.sb_table_reservation_rest.repository.RestaurantRepository;
@@ -115,7 +119,38 @@ public class AppService {
 		
 		return dto;
 	}
-	
-	
+
+	public ReservationResponseDTO saveReservation(ReservationRequestDTO resRequestDTO) {
+		ReservationResponseDTO dto = null;
+		
+		try {
+			
+			Reservation reservation = reservationRepo.save(new Reservation(
+					null,
+					resRequestDTO.getRestaurantId(),
+					resRequestDTO.getGuestName(),
+					resRequestDTO.getEmail(),
+					resRequestDTO.getPhone(),
+					resRequestDTO.getComment(),
+					resRequestDTO.getGuestCount(),
+					resRequestDTO.getDate(),
+					resRequestDTO.getStartingTime(),
+					resRequestDTO.getEndingTime()
+					));
+			
+			dto = new ReservationResponseDTO(
+					reservation.getId(),
+					ReservationResponseStatus.OK.toString()
+					);
+			
+				} catch (Exception e) {
+					dto = new ReservationResponseDTO(
+							null,
+							ReservationResponseStatus.ERROR.toString()
+							);
+				}
+
+			return dto;
+		}
 
 }
