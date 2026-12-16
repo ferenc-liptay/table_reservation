@@ -38,7 +38,7 @@ getAvailableTimes(form: NgForm) {
     dateRequest.subscribe(
       response => {
         this.simpleService.setAvailableTimesResponseDTO(response);
-        this.router.navigate(['/avaliable-times']);
+        this.router.navigate(['/available-times']);
       }
     )
 
