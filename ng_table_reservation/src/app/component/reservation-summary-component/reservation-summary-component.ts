@@ -28,8 +28,12 @@ export class ReservationSummaryComponent {
   }
 
   selectTime(availableTime: AvailableTimesDTO) {
-    this.simpleService.setAvailableTimesDTO(availableTime);
-    this.router.navigate(['/summary']);
+    if(availableTime !== null){
+      this.simpleService.setAvailableTimesDTO(availableTime);
+      this.router.navigate(['/summary']);
+    } else {
+      this.router.navigate(['']);
+    }
 }
   
 }

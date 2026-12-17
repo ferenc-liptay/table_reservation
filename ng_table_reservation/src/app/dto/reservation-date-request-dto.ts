@@ -3,11 +3,11 @@ import { ReservationDTO } from "./reservation-dto";
 export class ReservationDateRequestDTO {
     restaurantId: number;
     guestCount: number;
-    date: string;
+    reservationDate: string;
 
-    constructor(restaurantId: number, guestCount: number, date: string){
+    constructor(restaurantId: number, guestCount: number, reservationDate: string){
         this.restaurantId = restaurantId;
         this.guestCount = guestCount;
-        this.date = date;
+        this.reservationDate = reservationDate;
     }
 }

@@ -41,6 +41,8 @@ export class BookingDetailsComponent {
       this.simpleService.setReservationDTO(reservationDTO);
       
       this.router.navigate(['/date']);
+    } else {
+      this.router.navigate(['']);
     }
   }
 

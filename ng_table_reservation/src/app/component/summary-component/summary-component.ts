@@ -8,6 +8,7 @@ import { ReservationDateRequestDTO } from '../../dto/reservation-date-request-dt
 import { AvailableTimesDTO } from '../../dto/available-times-dto';
 import { ReservationResponseDTO } from '../../dto/reservation-response-dto';
 import { ReservationRequestDTO } from '../../dto/reservation-request-dto';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [],
@@ -20,6 +21,7 @@ export class SummaryComponent {
 
   private http: HttpClient;
   private simpleservice: SimpleService;
+  private router: Router;
   private restaurantDTO: RestaurantDTO | null;
   private reservationDTO:  ReservationDTO | null;
   private reservationDateRequestDTO: ReservationDateRequestDTO | null;
@@ -28,9 +30,10 @@ export class SummaryComponent {
   errorMessage: WritableSignal<string>;
 
 
-  public constructor(http: HttpClient, simpleService: SimpleService){
+  public constructor(http: HttpClient, simpleService: SimpleService, router: Router){
     this.http = http;
     this.simpleservice = simpleService;
+    this.router = router;
     this.restaurantDTO = this.simpleservice.getRestaurantDTO();
     this.reservationDTO = this.simpleservice.getReservationDTO();
     this.reservationDateRequestDTO = this.simpleservice.getReservationDateRequestDTO();
@@ -52,7 +55,7 @@ export class SummaryComponent {
         this.reservationDTO.phone,
         this.reservationDTO.comment,
         this.reservationDateRequestDTO.guestCount,
-        this.reservationDateRequestDTO.date,
+        this.reservationDateRequestDTO.reservationDate,
         this.availableTimesDTO.startingTime,
         this.availableTimesDTO.endingTime
   
@@ -69,6 +72,8 @@ export class SummaryComponent {
         }
       )
 
+    } else {
+      this.router.navigate(['']);
     }
 }
 }

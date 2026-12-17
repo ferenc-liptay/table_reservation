@@ -30,13 +30,17 @@ export class ReservationDateComponent {
 
 getAvailableTimes(form: NgForm) {
   let getRestaurant = this.simpleService.getRestaurantDTO();
-
+  
   if(getRestaurant !== null){
-    let dateRequest = this.http.post<AvailableTimesResponseDTO>("http://localhost:8080/restaurant/available-times", new ReservationDateRequestDTO(
-      getRestaurant.id,
-      form.value.guestCount,
-      form.value.date
-    ));
+    let reservationDateRequestDTO = new ReservationDateRequestDTO(
+        getRestaurant?.id,
+        form.value.guestCount,
+        form.value.date
+    );
+
+    this.simpleService.setReservationDateRequestDTO(reservationDateRequestDTO);
+
+    let dateRequest = this.http.post<AvailableTimesResponseDTO>("http://localhost:8080/restaurant/available-times", reservationDateRequestDTO);
     dateRequest.subscribe(
       response => {
         console.log(response);
@@ -46,7 +50,7 @@ getAvailableTimes(form: NgForm) {
     )
 
   }else {
-    alert("ERROR");
+    this.router.navigate(['']);
   }
 }
 }

@@ -1,6 +1,6 @@
 <h2>Reservation Details</h2>
-<p>{{ successMessage()}}</p>
-<p>{{ errorMessage()}}</p>
+<p class="success">{{ successMessage()}}</p>
+<p class="error">{{ errorMessage()}}</p>
 <table>
     <tr>
         <th>Field</th>
@@ -32,7 +32,7 @@
     </tr>
     <tr>
         <td>Reservation Date</td>
-        <td>{{ reservationDateRequestDTO?.date }}</td>
+        <td>{{ reservationDateRequestDTO?.reservationDate }}</td>
     </tr>
     <tr>
         <td>Starting Time</td>
